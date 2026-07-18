@@ -1,4 +1,4 @@
-# travel-map
+# Mapa de viajes
 
 ![travel-map-app](./src/travel-map-app.png)
 
