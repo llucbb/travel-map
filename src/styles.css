@@ -1,0 +1,464 @@
+:root {
+  --bg: #0f172a;
+  --panel-bg: #1e293b;
+  --panel-bg-2: #273449;
+  --border: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+
+  --ocean: #1e3a5f;
+  --land: #3b4a63;
+  --land-hover: #4b5d7a;
+
+  --visited: #10b981;
+  --desired: #f59e0b;
+  --unvisited: #3b4a63;
+
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ---------- Panel lateral ---------- */
+#panel {
+  width: 340px;
+  flex: 0 0 340px;
+  height: 100%;
+  background: var(--panel-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.panel-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ---------- Botones de modo ---------- */
+.mode-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.mode-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  background: var(--panel-bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-btn:hover {
+  border-color: var(--accent);
+}
+
+.mode-btn.active {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.mode-btn[data-mode="visited"].active {
+  outline-color: var(--visited);
+}
+
+.mode-btn[data-mode="desired"].active {
+  outline-color: var(--desired);
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.swatch-visited { background: var(--visited); }
+.swatch-desired { background: var(--desired); }
+.swatch-unvisited { background: var(--land); }
+
+.mode-hint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Buscador ---------- */
+.search-wrap {
+  position: relative;
+}
+
+#search {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--panel-bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+#search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-results {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px;
+  background: var(--panel-bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-height: 220px;
+  overflow-y: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+
+.search-results li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-results li:hover,
+.search-results li.active {
+  background: var(--bg);
+}
+
+.search-results .result-continent {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Estadísticas ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  background: var(--panel-bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-visited { border-top: 3px solid var(--visited); }
+.stat-desired { border-top: 3px solid var(--desired); }
+.stat-total { border-top: 3px solid var(--accent); }
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.continent-details {
+  margin-top: 12px;
+}
+
+.continent-details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 6px 0;
+}
+
+.continent-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.continent-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.continent-list .continent-name { flex: 1; }
+
+.continent-list .continent-bar {
+  position: relative;
+  height: 8px;
+  background: var(--panel-bg-2);
+  border-radius: 4px;
+  flex: 2;
+  overflow: hidden;
+}
+
+.continent-list .continent-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.continent-list .continent-count {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ---------- Leyenda ---------- */
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Controles del mapa ---------- */
+.map-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.map-controls button {
+  flex: 1;
+  padding: 10px;
+  background: var(--panel-bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.map-controls button:hover {
+  border-color: var(--accent);
+}
+
+.clear-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clear-btn:hover {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.panel-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Mapa ---------- */
+#map-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  background: var(--ocean);
+  overflow: hidden;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#map:active {
+  cursor: grabbing;
+}
+
+.country {
+  fill: var(--land);
+  stroke: #0f172a;
+  stroke-width: 0.4;
+  transition: fill 0.12s ease;
+}
+
+.country:hover {
+  fill: var(--land-hover);
+}
+
+.country.visited {
+  fill: var(--visited);
+}
+
+.country.desired {
+  fill: var(--desired);
+}
+
+.country.visited:hover {
+  fill: #34d399;
+}
+
+.country.desired:hover {
+  fill: #fbbf24;
+}
+
+.country.search-highlight {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+
+.country-label {
+  fill: #ffffff;
+  fill-opacity: 0.95;
+  stroke: rgba(15, 23, 42, 0.85);
+  stroke-width: 2.5;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.01em;
+}
+
+.sphere {
+  fill: var(--ocean);
+}
+
+.graticule {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 0.5;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+  white-space: nowrap;
+  transform: translate(-50%, -130%);
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+
+.tooltip .tooltip-status {
+  margin-left: 8px;
+  font-weight: 700;
+}
+
+.tooltip-status.visited { color: var(--visited); }
+.tooltip-status.desired { color: var(--desired); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  #app {
+    flex-direction: column;
+  }
+  #panel {
+    width: 100%;
+    flex-basis: auto;
+    max-height: 46vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  #map-container {
+    flex: 1;
+  }
+}

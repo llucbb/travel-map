@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <title>Mapa de Viajes — Países Visitados y Deseados</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Panel lateral -->
+    <aside id="panel">
+      <header class="panel-header">
+        <h1>🌍 Mapa de Viajes</h1>
+        <p class="subtitle">Marca los países que has visitado y los que deseas visitar.</p>
+      </header>
+
+      <!-- Modo de selección -->
+      <section class="mode-section">
+        <h2 class="section-title">Modo de selección</h2>
+        <div class="mode-buttons">
+          <button id="mode-visited" class="mode-btn active" data-mode="visited" type="button">
+            <span class="swatch swatch-visited"></span>
+            Visitado
+          </button>
+          <button id="mode-desired" class="mode-btn" data-mode="desired" type="button">
+            <span class="swatch swatch-desired"></span>
+            Deseado
+          </button>
+        </div>
+        <p class="mode-hint" id="mode-hint">Haz clic en un país para marcarlo como visitado.</p>
+      </section>
+
+      <!-- Buscador -->
+      <section class="search-section">
+        <h2 class="section-title">Buscar país</h2>
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Escribe un país..." autocomplete="off" />
+          <ul id="search-results" class="search-results" hidden></ul>
+        </div>
+      </section>
+
+      <!-- Estadísticas -->
+      <section class="stats-section">
+        <h2 class="section-title">Estadísticas</h2>
+        <div class="stats-grid">
+          <div class="stat-card stat-visited">
+            <span class="stat-value" id="stat-visited">0</span>
+            <span class="stat-label">Visitados</span>
+          </div>
+          <div class="stat-card stat-desired">
+            <span class="stat-value" id="stat-desired">0</span>
+            <span class="stat-label">Deseados</span>
+          </div>
+          <div class="stat-card stat-total">
+            <span class="stat-value" id="stat-percent">0%</span>
+            <span class="stat-label">Del mundo</span>
+          </div>
+        </div>
+
+        <details class="continent-details">
+          <summary>Por continente</summary>
+          <ul id="continent-stats" class="continent-list"></ul>
+        </details>
+      </section>
+
+      <!-- Leyenda -->
+      <section class="legend-section">
+        <h2 class="section-title">Leyenda</h2>
+        <ul class="legend">
+          <li><span class="swatch swatch-visited"></span> Visitado</li>
+          <li><span class="swatch swatch-desired"></span> Deseado</li>
+          <li><span class="swatch swatch-unvisited"></span> No visitado</li>
+        </ul>
+      </section>
+
+      <!-- Controles del mapa -->
+      <section class="map-controls-section">
+        <h2 class="section-title">Mapa</h2>
+        <div class="map-controls">
+          <button id="zoom-in" type="button" title="Acercar">＋</button>
+          <button id="zoom-out" type="button" title="Alejar">－</button>
+          <button id="zoom-reset" type="button" title="Restablecer vista">⤢</button>
+        </div>
+        <button id="clear-all" class="clear-btn" type="button">Borrar todo</button>
+      </section>
+
+      <footer class="panel-footer">
+        <span id="selection-info">Selecciona un país en el mapa.</span>
+      </footer>
+    </aside>
+
+    <!-- Mapa -->
+    <main id="map-container">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
